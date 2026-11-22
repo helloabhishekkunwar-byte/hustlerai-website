@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | HustlerAi</title>
+<style>
+  :root { --bg:#f4f6fb; --card:#fff; --ink:#1c2333; --muted:#6b7385; --line:#d9deea; --brand:#3b5bdb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 32px 16px; }
+  .card { background:var(--card); border-radius:14px; padding:28px; box-shadow:0 4px 24px rgba(20,30,70,.08); }
+  h1 { margin:0 0 4px; font-size:1.5rem; }
+  p.sub { margin:0 0 22px; color:var(--muted); }
+  label { display:block; font-weight:600; font-size:.9rem; margin:16px 0 6px; }
+  input, select, textarea { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--brand); border-color:transparent; }
+  textarea { min-height:90px; resize:vertical; }
+  button { margin-top:24px; width:100%; padding:15px; border:0; border-radius:14px; background:linear-gradient(90deg, #5b7fff 0%, #9b5de5 55%, #d6559a 100%); color:#fff; font-size:1.05rem; font-weight:700; cursor:pointer; box-shadow:0 8px 24px rgba(155,93,229,.35); transition:transform .15s ease, box-shadow .15s ease; }
+  button:hover { transform:translateY(-1px); box-shadow:0 12px 28px rgba(155,93,229,.45); }
+  button:active { transform:translateY(0); }
+  .fee { text-align:center; color:var(--muted); font-size:.85rem; margin-top:10px; }
+  .hp { position:absolute; left:-9999px; }
+  .combo { position:relative; }
+  .combo input { padding-right:34px; background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%236b7385' stroke-width='2'/></svg>") no-repeat right 12px center; }
+  .combo-list { position:absolute; left:0; right:0; top:calc(100% + 4px); max-height:220px; overflow-y:auto; margin:0; padding:4px; list-style:none; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 10px 30px rgba(20,30,70,.15); z-index:20; }
+  .combo-list[hidden] { display:none; }
+  .combo-list li { padding:9px 10px; border-radius:6px; cursor:pointer; font-size:.95rem; }
+  .combo-list li:hover, .combo-list li.active { background:#eef1ff; }
+  .brand { display:flex; align-items:center; justify-content:flex-start; gap:10px; background:#000; margin:-28px -28px 18px; padding:10px 18px; border-radius:14px 14px 0 0; }
+  .brand svg { width:40px; height:40px; display:block; flex:none; filter:drop-shadow(0 0 18px rgba(59,91,219,.45)); }
+  .brand .name { margin:0; font-size:1.3rem; font-weight:800; letter-spacing:-.5px; background:linear-gradient(90deg, #5b7fff 0%, #9b5de5 55%, #d6559a 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+  .brand .tag { margin:4px 0 0; color:#9aa3b8; font-size:.9rem; }
+  .opt { font-weight:400; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+  <header class="brand">
+    <svg viewBox="128 140 994 976" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HustlerAi logo">
+      <defs>
+        <linearGradient id="ha-w" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5daea"/>
+        </linearGradient>
+        <linearGradient id="ha-b" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#00a2ff"/><stop offset="1" stop-color="#0230ff"/>
+        </linearGradient>
+      </defs>
+      <rect x="128" y="140" width="994" height="976" rx="230" fill="#000"/>
+      <path fill="url(#ha-w)" d="M283 415 L390 345 L390 617 L575 503 L575 392 L717 392 L992 883 L890 883 L667 493 L667 763 L575 822 L575 602 L392 708 L392 913 L283 835 Z"/>
+      <path fill="url(#ha-b)" d="M691 597 L861 883 L757 883 L691 770 Z"/>
+    </svg>
+    <h2 class="name">HustlerAi</h2>
+  </header>
+
+    <h1>Registration</h1>
+    <p class="sub">Fill in your details, then you'll be taken to the secure payment page.</p>
+
+    <form id="registrationForm" novalidate>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label for="full_name">Full Name</label>
+      <input id="full_name" name="full_name" type="text" maxlength="120" required autocomplete="name">
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" maxlength="190" required autocomplete="email">
+
+      <label for="calling_number">Calling Number</label>
+      <input id="calling_number" name="calling_number" type="tel" inputmode="numeric" maxlength="15" pattern="[0-9+\s\-]{10,15}" placeholder="10-digit mobile number" required autocomplete="tel">
+
+      <label for="country">Country</label>
+      <input id="country" name="country" type="text" maxlength="100" required placeholder="Search or select your country" value="India">
+
+      <label for="city">City</label>
+      <input id="city" name="city" type="text" maxlength="100" required placeholder="Search or select your city">
+
+      <label for="profession">Profession</label>
+      <input id="profession" name="profession" type="text" maxlength="120" required>
+
+      <label for="current_activity">What Do You Do Currently?</label>
+      <select id="current_activity" name="current_activity" required>
+        <option value="">Select one…</option>
+        <option value="Study">Study</option>
+        <option value="Job">Job</option>
+        <option value="Business">Business</option>
+        <option value="Freelancing">Freelancing</option>
+        <option value="Homemaker">Homemaker</option>
+        <option value="Looking for work">Looking for work</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <button type="submit">Register &amp; Proceed to Payment</button>
+      <div class="fee">Payments secured by Razorpay</div>
+    </form>
+  </div>
+</div>
+<script>
+/**
+ * location-picker.js
+ * Searchable Country + City dropdowns for register.php / register.html.
+ *  - Click the field -> full list opens.
+ *  - Type -> smart search (e.g. "DL" -> Delhi / New Delhi, "blr" -> Bengaluru).
+ *  - India is always first in the country list.
+ *  - City suggestions are Indian cities (when country is India / empty).
+ *    For other countries the city box is plain free text.
+ */
+(function () {
+  'use strict';
+
+  var COUNTRIES = [
+    'Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria',
+    'Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia',
+    'Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia',
+    'Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo','Costa Rica',
+    'Croatia','Cuba','Cyprus','Czech Republic','Denmark','Djibouti','Dominica','Dominican Republic','DR Congo','Ecuador',
+    'Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon',
+    'Gambia','Georgia','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti',
+    'Honduras','Hong Kong','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Ivory Coast',
+    'Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho',
+    'Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta',
+    'Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco',
+    'Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria',
+    'North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay',
+    'Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia',
+    'Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia',
+    'Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea',
+    'South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania',
+    'Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda',
+    'Ukraine','United Arab Emirates','United Kingdom','United States','Uruguay','Uzbekistan','Vanuatu','Vatican City',
+    'Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'
+  ];
+
+  var INDIA_CITIES = [
+    'Abohar','Agartala','Agra','Ahmedabad','Ahmednagar','Aizawl','Ajmer','Akola','Alappuzha','Aligarh','Alwar','Ambala',
+    'Ambattur','Amravati','Amreli','Amritsar','Anand','Anantapur','Asansol','Aurangabad','Ayodhya','Bagalkot','Bahraich',
+    'Balasore','Ballari','Bangalore','Bareilly','Barasat','Barmer','Baripada','Bathinda','Beed','Begusarai','Belagavi',
+    'Belgaum','Bengaluru','Bhagalpur','Bharatpur','Bharuch','Bhavnagar','Bhilai','Bhilwara','Bhiwandi','Bhiwani','Bhopal',
+    'Bhubaneswar','Bhusawal','Bhuj','Bidar','Bijapur','Bikaner','Bilaspur','Bokaro','Bulandshahr','Burhanpur','Calicut',
+    'Chandigarh','Chandrapur','Chennai','Chhindwara','Chittoor','Chittorgarh','Churu','Cochin','Coimbatore','Cuddalore',
+    'Cuttack','Daman','Darbhanga','Davangere','Dehradun','Delhi','Deoghar','Dewas','Dhanbad','Dharamshala','Dharwad',
+    'Dhule','Dibrugarh','Dimapur','Dindigul','Dombivli','Durg','Durgapur','Eluru','Erode','Etawah','Faridabad',
+    'Farrukhabad','Fatehabad','Firozabad','Gandhidham','Gandhinagar','Gangtok','Gaya','Ghaziabad','Godhra','Gonda',
+    'Gorakhpur','Greater Noida','Gurdaspur','Guntur','Gurgaon','Gurugram','Guwahati','Gwalior','Hajipur','Haldia','Hanumangarh',
+    'Hapur','Haridwar','Hassan','Hazaribagh','Himmatnagar','Hisar','Hoshiarpur','Hosur','Howrah','Hubballi','Hyderabad',
+    'Imphal','Indore','Itanagar','Jabalpur','Jaipur','Jalandhar','Jalgaon','Jalna','Jammu','Jamnagar','Jamshedpur',
+    'Jhansi','Jind','Jodhpur','Junagadh','Kadapa','Kaithal','Kakinada','Kalaburagi','Kalyan','Kanchipuram','Kannur',
+    'Kanpur','Kapurthala','Karaikudi','Kargil','Karimnagar','Karnal','Karur','Kasaragod','Katihar','Kavaratti','Khammam',
+    'Kharagpur','Khandwa','Kishangarh','Kochi','Kodaikanal','Kohima','Kolhapur','Kolkata','Kollam','Korba','Kota',
+    'Kottayam','Kozhikode','Kumbakonam','Kurnool','Latur','Leh','Lucknow','Ludhiana','Madurai','Malappuram','Malegaon',
+    'Mangalore','Mangaluru','Mathura','Meerut','Mehsana','Mira-Bhayandar','Mirzapur','Moga','Mohali','Moradabad','Morbi',
+    'Mumbai','Munger','Muktsar','Muzaffarnagar','Muzaffarpur','Mysore','Mysuru','Nadiad','Nagercoil','Nagapattinam',
+    'Nagpur','Naihati','Namakkal','Nanded','Nandurbar','Nashik','Navi Mumbai','Navsari','Nellore','New Delhi','Nizamabad',
+    'Noida','Ongole','Ooty','Osmanabad','Pali','Palakkad','Palanpur','Palghar','Panaji','Panchkula','Panipat','Panvel',
+    'Parbhani','Pathankot','Patiala','Patna','Pimpri-Chinchwad','Pondicherry','Porbandar','Port Blair','Prayagraj',
+    'Puducherry','Pune','Purnia','Raebareli','Raichur','Raipur','Rajahmundry','Rajkot','Ramgarh','Rampur','Ranchi',
+    'Ratlam','Ratnagiri','Rewa','Rewari','Rohtak','Roorkee','Rourkela','Rupnagar','Sagar','Saharanpur','Salem','Sambalpur',
+    'Sangli','Satara','Satna','Secunderabad','Shillong','Shimla','Shivamogga','Sikar','Silchar','Siliguri','Silvassa',
+    'Sindhudurg','Sirsa','Sivakasi','Solapur','Sonipat','Sri Ganganagar','Srinagar','Surat','Surendranagar','Thane',
+    'Thanjavur','Thiruvananthapuram','Thoothukudi','Thrissur','Tinsukia','Tiruchirappalli','Tirunelveli','Tirupati',
+    'Tiruppur','Trivandrum','Udaipur','Udupi','Ujjain','Ulhasnagar','Unnao','Vadodara','Valsad','Vapi','Varanasi',
+    'Vasai-Virar','Vellore','Vidisha','Vijayawada','Visakhapatnam','Vizag','Vizianagaram','Warangal','Wardha',
+    'Yamunanagar','Yavatmal'
+  ];
+
+  function uniqSorted(arr) {
+    var seen = {}, out = [];
+    arr.forEach(function (x) { if (!seen[x]) { seen[x] = 1; out.push(x); } });
+    return out.sort(function (a, b) { return a.localeCompare(b); });
+  }
+
+  // India first, then everything else alphabetically
+  var countries = ['India'].concat(uniqSorted(COUNTRIES.filter(function (c) { return c !== 'India'; })));
+  var cities = uniqSorted(INDIA_CITIES);
+
+  // Common short codes / nicknames -> cities (so "DL" finds Delhi, "BLR" finds Bengaluru)
+  var ALIASES = {
+    dl:['Delhi','New Delhi'], ncr:['Delhi','New Delhi','Noida','Greater Noida','Gurugram','Gurgaon','Ghaziabad','Faridabad'],
+    blr:['Bengaluru','Bangalore'], bom:['Mumbai'], maa:['Chennai'], ccu:['Kolkata'], pnq:['Pune'], amd:['Ahmedabad'],
+    lko:['Lucknow'], ggn:['Gurugram','Gurgaon'], chd:['Chandigarh'], bpl:['Bhopal'], ngp:['Nagpur'], vns:['Varanasi'],
+    cok:['Kochi','Cochin'], tvm:['Thiruvananthapuram','Trivandrum'], vtz:['Visakhapatnam','Vizag'], hyd:['Hyderabad','Secunderabad']
+  };
+
+  function norm(s) { return s.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+  function isSubseq(q, s) {
+    var i = 0;
+    for (var j = 0; j < s.length && i < q.length; j++) { if (s[j] === q[i]) i++; }
+    return i === q.length;
+  }
+
+  function rankSort(scored) {
+    scored.sort(function (a, b) { return (a[0] - b[0]) || (a[2] - b[2]); });
+    return scored.map(function (x) { return x[1]; });
+  }
+
+  // City search: alias > starts-with > word starts-with > contains > letters-in-order ("dl" -> Dhule)
+  function cityMatcher(opts, q) {
+    var nq = norm(q);
+    if (!nq) return opts.slice();
+    var aliasHits = ALIASES[nq] || [];
+    var scored = [];
+    opts.forEach(function (name, idx) {
+      var n = norm(name), low = name.toLowerCase(), s = -1;
+      if (aliasHits.indexOf(name) !== -1) s = 0;
+      else if (low.indexOf(q) === 0 || n.indexOf(nq) === 0) s = 1;
+      else if (low.split(/[\s\-]+/).some(function (w) { return w.indexOf(nq) === 0; })) s = 2;
+      else if (n.indexOf(nq) !== -1) s = 3;
+      else if (nq.length >= 2 && isSubseq(nq, n)) s = 4;
+      if (s >= 0) scored.push([s, name, idx]);
+    });
+    return rankSort(scored);
+  }
+
+  // Country search: starts-with first, then any word that starts with it
+  function countryMatcher(opts, q) {
+    var scored = [];
+    opts.forEach(function (name, idx) {
+      var low = name.toLowerCase(), s = -1;
+      if (low.indexOf(q) === 0) s = 0;
+      else if (low.split(/[\s\-]+/).some(function (w) { return w.indexOf(q) === 0; })) s = 1;
+      if (s >= 0) scored.push([s, name, idx]);
+    });
+    return rankSort(scored);
+  }
+
+  function makeCombo(input, getOptions, strict, matcher, fallbackText) {
+    var wrap = document.createElement('div');
+    wrap.className = 'combo';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+
+    var list = document.createElement('ul');
+    list.className = 'combo-list';
+    list.setAttribute('role', 'listbox');
+    list.hidden = true;
+    wrap.appendChild(list);
+
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+
+    var items = [], active = -1, showAll = true, before = input.value;
+
+    function close() { list.hidden = true; active = -1; }
+
+    function fireChange() {
+      if (input.value !== before) {
+        before = input.value;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    function choose(name) {
+      input.value = name;
+      close();
+      fireChange();
+    }
+
+    function setActive(i) {
+      var lis = list.children;
+      if (active >= 0 && lis[active]) lis[active].classList.remove('active');
+      active = i;
+      if (active >= 0 && lis[active]) {
+        lis[active].classList.add('active');
+        lis[active].scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    function render() {
+      var opts = getOptions();
+      if (!opts) { close(); return; }
+      var q = input.value.trim().toLowerCase();
+      var fallback = false;
+      if (showAll || !q) items = opts.slice();
+      else if (matcher) items = matcher(opts, q);
+      else items = opts.filter(function (o) { return o.toLowerCase().indexOf(q) === 0; });
+      if (!items.length) {
+        if (fallbackText && input.value.trim()) { items = [input.value.trim()]; fallback = true; }
+        else { close(); return; }
+      }
+      list.innerHTML = '';
+      items.forEach(function (name) {
+        var li = document.createElement('li');
+        li.textContent = fallback ? fallbackText(name) : name;
+        li.setAttribute('role', 'option');
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); choose(name); });
+        list.appendChild(li);
+      });
+      active = -1;
+      list.hidden = false;
+      list.scrollTop = 0;
+    }
+
+    input.addEventListener('focus', function () { before = input.value; showAll = true; render(); input.select(); });
+    input.addEventListener('click', function () { showAll = true; render(); });
+    input.addEventListener('input', function () { showAll = false; render(); });
+
+    input.addEventListener('keydown', function (e) {
+      var open = !list.hidden;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!open) { showAll = true; render(); }
+        else setActive(Math.min(active + 1, items.length - 1));
+      } else if (e.key === 'ArrowUp' && open) {
+        e.preventDefault();
+        setActive(Math.max(active - 1, 0));
+      } else if (e.key === 'Enter' && open) {
+        e.preventDefault();
+        choose(items[active >= 0 ? active : 0]);
+      } else if (e.key === 'Escape') {
+        close();
+      }
+    });
+
+    input.addEventListener('blur', function () {
+      close();
+      if (strict) {
+        var v = input.value.trim().toLowerCase();
+        var opts = getOptions() || [];
+        var match = opts.filter(function (o) { return o.toLowerCase() === v; })[0] ||
+                    (v ? opts.filter(function (o) { return o.toLowerCase().indexOf(v) === 0; })[0] : '') || '';
+        input.value = match;
+      }
+      fireChange();
+    });
+  }
+
+  function init() {
+    var countryEl = document.getElementById('country');
+    var cityEl = document.getElementById('city');
+    if (!countryEl || !cityEl) return;
+
+    function isIndia() {
+      var v = countryEl.value.trim().toLowerCase();
+      return v === '' || v === 'india';
+    }
+    function syncCity() {
+      cityEl.placeholder = isIndia() ? 'Select your city' : 'Type your city';
+    }
+
+    makeCombo(countryEl, function () { return countries; }, true, countryMatcher);
+    makeCombo(cityEl, function () { return isIndia() ? cities : null; }, false, cityMatcher,
+      function (t) { return 'Use \u201c' + t + '\u201d as my city'; });
+
+    countryEl.addEventListener('change', function () { cityEl.value = ''; syncCity(); });
+    syncCity();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const form = document.getElementById("registrationForm");
+  if (!form) return;
+
+  const button = form.querySelector('button[type="submit"]');
+  const originalButtonText = button ? button.textContent : "Register & Proceed to Payment";
+
+  function showError(message) {
+    let box = document.getElementById("paymentError");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "paymentError";
+      box.setAttribute("role", "alert");
+      box.style.cssText = "margin-top:14px;padding:12px;border-radius:8px;background:#fff0f0;color:#a40000;font-size:.92rem;";
+      form.appendChild(box);
+    }
+    box.textContent = message || "Something went wrong. Please try again.";
+  }
+
+  function clearError() {
+    const box = document.getElementById("paymentError");
+    if (box) box.remove();
+  }
+
+  async function postJson(url, data) {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify(data)
+    });
+
+    let result;
+    try {
+      result = await response.json();
+    } catch (_) {
+      throw new Error("Server returned an invalid response. Please contact support.");
+    }
+
+    if (!response.ok) {
+      throw new Error(result.error || "Request failed. Please try again.");
+    }
+    return result;
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    clearError();
+
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+    // Honeypot field: silently stop automated submissions.
+    if ((formData.get("website") || "").toString().trim() !== "") return;
+
+    const customer = {
+      name: (formData.get("full_name") || "").toString().trim(),
+      email: (formData.get("email") || "").toString().trim(),
+      phone: (formData.get("calling_number") || "").toString().replace(/\D/g, ""),
+      country: (formData.get("country") || "").toString().trim(),
+      city: (formData.get("city") || "").toString().trim(),
+      profession: (formData.get("profession") || "").toString().trim(),
+      current_activity: (formData.get("current_activity") || "").toString().trim()
+    };
+
+    if (customer.phone.length === 12 && customer.phone.startsWith("91")) {
+      customer.phone = customer.phone.slice(2);
+    }
+    if (!/^[6-9]\d{9}$/.test(customer.phone)) {
+      showError("Please enter a valid 10-digit Indian mobile number.");
+      return;
+    }
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Please wait...";
+      button.style.opacity = "0.7";
+    }
+
+    try {
+      const order = await postJson("create-order.php", customer);
+      if (!order.order_id || !order.key_id || !window.Razorpay) {
+        throw new Error("Payment checkout could not be loaded. Please refresh and try again.");
+      }
+
+      const options = {
+        key: order.key_id,
+        amount: order.amount,
+        currency: order.currency || "INR",
+        name: "HustlerAI Workshop",
+        description: "HustlerAI Live Workshop Registration",
+        order_id: order.order_id,
+        prefill: {
+          name: customer.name,
+          email: customer.email,
+          contact: customer.phone
+        },
+        notes: {
+          workshop: "HustlerAI Workshop",
+          city: customer.city,
+          country: customer.country
+        },
+        theme: { color: "#3b5bdb" },
+        modal: {
+          ondismiss: function () {
+            if (button) {
+              button.disabled = false;
+              button.textContent = originalButtonText;
+              button.style.opacity = "1";
+            }
+          }
+        },
+        handler: async function (paymentResponse) {
+          try {
+            if (button) button.textContent = "Verifying payment...";
+            const verification = await postJson("verify-payment.php", paymentResponse);
+            if (verification.verified) {
+              window.location.href = "payment-success.php";
+            } else {
+              throw new Error(verification.error || "Payment verification is pending.");
+            }
+          } catch (error) {
+            showError(error.message);
+            if (button) {
+              button.disabled = false;
+              button.textContent = originalButtonText;
+              button.style.opacity = "1";
+            }
+          }
+        }
+      };
+
+      const checkout = new Razorpay(options);
+      checkout.on("payment.failed", function (response) {
+        const description = response && response.error && response.error.description;
+        showError(description || "Payment failed. Please try again.");
+        if (button) {
+          button.disabled = false;
+          button.textContent = originalButtonText;
+          button.style.opacity = "1";
+        }
+      });
+      checkout.open();
+    } catch (error) {
+      showError(error.message);
+      if (button) {
+        button.disabled = false;
+        button.textContent = originalButtonText;
+        button.style.opacity = "1";
+      }
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
