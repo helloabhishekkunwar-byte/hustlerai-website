@@ -511,6 +511,61 @@
   });
 })();
 </script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.querySelector("form");
+  if (!form) return;
 
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+
+    try {
+      const res = await fetch("create-order.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const orderData = await res.json();
+      if (!res.ok || !orderData.order_id || !orderData.key_id) {
+        alert(orderData.error || "Order create nahi ho paaya.");
+        return;
+      }
+
+      const options = {
+        key: orderData.key_id,
+        amount: orderData.amount,
+        currency: orderData.currency || "INR",
+        name: "HustlerAi",
+        description: "Registration Payment",
+        order_id: orderData.order_id,
+        prefill: {
+          name: payload.name || payload.full_name || "",
+          email: payload.email || "",
+          contact: payload.phone || payload.calling_number || ""
+        },
+        handler: function (response) {
+          window.location.href =
+            "verify-payment.php?razorpay_payment_id=" +
+            encodeURIComponent(response.razorpay_payment_id) +
+            "&razorpay_order_id=" +
+            encodeURIComponent(response.razorpay_order_id) +
+            "&razorpay_signature=" +
+            encodeURIComponent(response.razorpay_signature);
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    } catch (err) {
+      alert("Error aaya: " + err.message);
+    }
+  });
+});
+</script>
 </body>
 </html>
