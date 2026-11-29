@@ -27,7 +27,7 @@ define('RAZORPAY_KEY_ID', getenv('RAZORPAY_KEY_ID') ?: 'rzp_live_TyXeGaP5V5IFxz'
 
 // Key SECRET — get it from Razorpay Dashboard -> Account & Settings -> API Keys.
 // Paste it between the quotes below, on the server only.
-define('RAZORPAY_KEY_SECRET', getenv('RAZORPAY_KEY_SECRET') ?: 'PASTE_YOUR_RAZORPAY_SECRET_HERE');
+define('RAZORPAY_KEY_SECRET', getenv('RAZORPAY_KEY_SECRET') ?: 'rzp_live_TyXeGaP5V5IFxz');
 
 // Optional: Webhook secret (Dashboard -> Webhooks), used to confirm payments server-to-server.
 define('RAZORPAY_WEBHOOK_SECRET', getenv('RAZORPAY_WEBHOOK_SECRET') ?: '');
