@@ -1,11 +1,111 @@
+
 <?php
-session_start();header('Content-Type: application/json; charset=utf-8');$config=require __DIR__.'/config.php';
-function out($code,$data){http_response_code($code);echo json_encode($data);exit;}
-if($_SERVER['REQUEST_METHOD']!=='POST')out(405,['error'=>'Method not allowed']);
-$in=json_decode(file_get_contents('php://input'),true);$paymentId=$in['razorpay_payment_id']??'';$orderId=$in['razorpay_order_id']??'';$signature=$in['razorpay_signature']??'';$savedOrder=$_SESSION['hustlerai_order_id']??'';
-if(!$savedOrder||!$paymentId||!$orderId||!$signature||!hash_equals($savedOrder,$orderId))out(400,['verified'=>false,'error'=>'Payment details did not match this checkout session.']);
-$expected=hash_hmac('sha256',$savedOrder.'|'.$paymentId,$config['key_secret']);if(!hash_equals($expected,$signature))out(400,['verified'=>false,'error'=>'Razorpay signature verification failed.']);
-// Also query Razorpay and only mark captured payments as fully successful.
-$ch=curl_init('https://api.razorpay.com/v1/payments/'.rawurlencode($paymentId));curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_USERPWD=>$config['key_id'].':'.$config['key_secret'],CURLOPT_HTTPAUTH=>CURLAUTH_BASIC,CURLOPT_TIMEOUT=>20]);$raw=curl_exec($ch);$status=curl_getinfo($ch,CURLINFO_HTTP_CODE);curl_close($ch);$payment=json_decode($raw?:'',true);
-if($status<200||$status>=300||!is_array($payment)||($payment['order_id']??'')!==$savedOrder||($payment['status']??'')!=='captured')out(202,['verified'=>false,'error'=>'Payment received but is not yet captured. Please check Razorpay Dashboard before confirming the seat.']);
-$_SESSION['hustlerai_paid']=true;$_SESSION['hustlerai_payment_id']=$paymentId;unset($_SESSION['hustlerai_order_id']);out(200,['verified'=>true]);
+session_start();
+header('Content-Type: application/json; charset=utf-8');
+
+require_once __DIR__ . '/config.php';
+
+function sendResponse(int $status, array $data): void {
+    http_response_code($status);
+    echo json_encode($data);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    sendResponse(405, ['verified' => false]);
+}
+
+if (!razorpayConfigured()) {
+    sendResponse(500, [
+        'verified' => false,
+        'error' => 'Payment configuration error'
+    ]);
+}
+
+$input = json_decode(file_get_contents('php://input'), true);
+
+if (!is_array($input)) {
+    sendResponse(400, ['verified' => false]);
+}
+
+$paymentId = $input['razorpay_payment_id'] ?? '';
+$orderId = $input['razorpay_order_id'] ?? '';
+$signature = $input['razorpay_signature'] ?? '';
+
+$savedOrder = $_SESSION['hustlerai_order_id'] ?? '';
+
+if (
+    !$savedOrder ||
+    !$paymentId ||
+    !$orderId ||
+    !$signature ||
+    !hash_equals($savedOrder, $orderId)
+) {
+    sendResponse(400, [
+        'verified' => false,
+        'error' => 'Payment details do not match this checkout.'
+    ]);
+}
+
+// Verify payment signature
+$expected = hash_hmac(
+    'sha256',
+    $savedOrder . '|' . $paymentId,
+    RAZORPAY_KEY_SECRET
+);
+
+if (!hash_equals($expected, $signature)) {
+    sendResponse(400, [
+        'verified' => false,
+        'error' => 'Payment signature verification failed.'
+    ]);
+}
+
+// Fetch payment directly from Razorpay
+$ch = curl_init(
+    'https://api.razorpay.com/v1/payments/' .
+    rawurlencode($paymentId)
+);
+
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_USERPWD =>
+        RAZORPAY_KEY_ID . ':' . RAZORPAY_KEY_SECRET,
+    CURLOPT_HTTPAUTH => CURLAUTH_BASIC,
+    CURLOPT_TIMEOUT => 25
+]);
+
+$raw = curl_exec($ch);
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+
+if ($raw === false) {
+    sendResponse(502, [
+        'verified' => false,
+        'error' => 'Unable to contact Razorpay.'
+    ]);
+}
+
+$payment = json_decode($raw, true);
+
+if (
+    $status < 200 ||
+    $status >= 300 ||
+    !is_array($payment) ||
+    ($payment['order_id'] ?? '') !== $savedOrder ||
+    ($payment['status'] ?? '') !== 'captured' ||
+    (int)($payment['amount'] ?? 0) !== PAYMENT_AMOUNT_PAISE ||
+    ($payment['currency'] ?? '') !== PAYMENT_CURRENCY
+) {
+    sendResponse(202, [
+        'verified' => false,
+        'error' => 'Payment is not yet captured. Please contact support if money was deducted.'
+    ]);
+}
+
+$_SESSION['hustlerai_paid'] = true;
+$_SESSION['hustlerai_payment_id'] = $paymentId;
+
+unset($_SESSION['hustlerai_order_id']);
+
+sendResponse(200, ['verified' => true]);
