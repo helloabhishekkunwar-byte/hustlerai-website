@@ -35,3 +35,6 @@ function razorpayConfigured(): bool
         RAZORPAY_KEY_SECRET !== '' &&
         RAZORPAY_KEY_SECRET !== 'PASTE_YOUR_EXISTING_CSV_SECRET_HERE';
 }
+<Files "config.php">
+    Require all denied
+</Files>
