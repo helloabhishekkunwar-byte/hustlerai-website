@@ -15,7 +15,7 @@ define('RAZORPAY_KEY_ID', 'rzp_live_TyXeGaP5V5IFxz');
 
 // Paste the key_secret from your uploaded CSV here.
 // Do not add spaces before or after it.
-define('RAZORPAY_KEY_SECRET', 'rzp_live_U659V2ljEz4ycv);
+define('RAZORPAY_KEY_SECRET', 'rzp_live_U659V2ljEz4ycv');
 
 // Fixed workshop price
 define('PAYMENT_AMOUNT_INR', 297);
