@@ -15,7 +15,7 @@ define('RAZORPAY_KEY_ID', 'rzp_live_TyXeGaP5V5IFxz');
 
 // Paste the key_secret from your uploaded CSV here.
 // Do not add spaces before or after it.
-define('RAZORPAY_KEY_SECRET', 'PASTE_YOUR_EXISTING_CSV_SECRET_HERE');
+define('RAZORPAY_KEY_SECRET', 'rzp_live_U659V2ljEz4ycv);
 
 // Fixed workshop price
 define('PAYMENT_AMOUNT_INR', 297);
@@ -35,6 +35,3 @@ function razorpayConfigured(): bool
         RAZORPAY_KEY_SECRET !== '' &&
         RAZORPAY_KEY_SECRET !== 'PASTE_YOUR_EXISTING_CSV_SECRET_HERE';
 }
-<Files "config.php">
-    Require all denied
-</Files>
