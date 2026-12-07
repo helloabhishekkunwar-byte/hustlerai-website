@@ -1,17 +1,10 @@
-
 <?php
 session_start();
-
 if (empty($_SESSION['hustlerai_paid'])) {
     http_response_code(403);
     exit('Payment confirmation is not available. Please contact support if money was deducted.');
 }
-
-$pid = htmlspecialchars(
-    $_SESSION['hustlerai_payment_id'] ?? '',
-    ENT_QUOTES,
-    'UTF-8'
-);
+$pid = htmlspecialchars($_SESSION['hustlerai_payment_id'] ?? '', ENT_QUOTES, 'UTF-8');
 ?>
 <!doctype html>
 <html lang="en">
