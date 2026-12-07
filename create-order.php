@@ -1,8 +1,6 @@
-
 <?php
 session_start();
 header('Content-Type: application/json; charset=utf-8');
-
 require_once __DIR__ . '/config.php';
 
 function sendResponse(int $status, array $data): void {
@@ -24,7 +22,6 @@ if (!function_exists('curl_init')) {
 }
 
 $input = json_decode(file_get_contents('php://input'), true);
-
 if (!is_array($input)) {
     sendResponse(400, ['error' => 'Invalid request']);
 }
@@ -38,9 +35,7 @@ if (
     !filter_var($email, FILTER_VALIDATE_EMAIL) ||
     !preg_match('/^[6-9][0-9]{9}$/', $phone)
 ) {
-    sendResponse(422, [
-        'error' => 'Please enter valid name, email and mobile number.'
-    ]);
+    sendResponse(422, ['error' => 'Please enter valid name, email and mobile number.']);
 }
 
 $payload = [
@@ -56,12 +51,10 @@ $payload = [
 ];
 
 $ch = curl_init('https://api.razorpay.com/v1/orders');
-
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_POST => true,
-    CURLOPT_USERPWD =>
-        RAZORPAY_KEY_ID . ':' . RAZORPAY_KEY_SECRET,
+    CURLOPT_USERPWD => RAZORPAY_KEY_ID . ':' . RAZORPAY_KEY_SECRET,
     CURLOPT_HTTPAUTH => CURLAUTH_BASIC,
     CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
     CURLOPT_POSTFIELDS => json_encode($payload),
@@ -77,25 +70,16 @@ if ($raw === false) {
 }
 
 $order = json_decode($raw, true);
-
-if (
-    $status < 200 ||
-    $status >= 300 ||
-    empty($order['id'])
-) {
-    sendResponse(502, [
-        'error' => 'Razorpay order creation failed. Check API settings.'
-    ]);
+if ($status < 200 || $status >= 300 || empty($order['id'])) {
+    sendResponse(502, ['error' => 'Razorpay order creation failed. Check API settings.']);
 }
 
 $_SESSION['hustlerai_order_id'] = $order['id'];
-
 $_SESSION['hustlerai_customer'] = [
     'name' => $name,
     'email' => $email,
     'phone' => $phone
 ];
-
 $_SESSION['hustlerai_paid'] = false;
 
 sendResponse(200, [
